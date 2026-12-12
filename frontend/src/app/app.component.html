@@ -1,0 +1,48 @@
+<div class="app">
+  <header><h1>Loan Application</h1></header>
+
+  <section class="card">
+    <h2>Apply for a loan</h2>
+    <div class="form-grid">
+      <label>Applicant name
+        <input type="text" [(ngModel)]="form.applicantName" name="applicantName" placeholder="Grace Hopper" />
+      </label>
+      <label>Amount
+        <input type="number" [(ngModel)]="form.amount" name="amount" min="500" step="100" />
+      </label>
+      <label>Term (months)
+        <input type="number" [(ngModel)]="form.termMonths" name="termMonths" min="6" max="120" />
+      </label>
+      <label>Annual income
+        <input type="number" [(ngModel)]="form.annualIncome" name="annualIncome" min="0" step="1000" />
+      </label>
+      <label>Credit score
+        <input type="number" [(ngModel)]="form.creditScore" name="creditScore" min="300" max="900" />
+      </label>
+      <label>Existing monthly debt
+        <input type="number" [(ngModel)]="form.existingMonthlyDebt" name="existingMonthlyDebt" min="0" step="50" />
+      </label>
+      <label>Years employed
+        <input type="number" [(ngModel)]="form.employmentYears" name="employmentYears" min="0" max="60" />
+      </label>
+    </div>
+    <button class="primary" (click)="submit()" [disabled]="loading">
+      {{ loading ? 'Checking…' : 'Get decision' }}
+    </button>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </section>
+
+  <section class="card decision" *ngIf="result" [ngClass]="decisionClass()">
+    <h2>Decision</h2>
+    <p class="verdict">{{ result.decision }}</p>
+    <ul class="meta">
+      <li><span>APR</span><strong>{{ result.apr * 100 | number: '1.2-2' }}%</strong></li>
+      <li><span>Est. monthly payment</span><strong>{{ result.estimatedMonthlyPayment | number: '1.2-2' }}</strong></li>
+      <li><span>Debt-to-income</span><strong>{{ result.debtToIncomeRatio * 100 | number: '1.1-1' }}%</strong></li>
+    </ul>
+    <h3>Reasons</h3>
+    <ul class="reasons">
+      <li *ngFor="let r of result.reasons">{{ r }}</li>
+    </ul>
+  </section>
+</div>
