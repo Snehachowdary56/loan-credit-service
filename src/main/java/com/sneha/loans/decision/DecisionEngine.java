@@ -97,7 +97,7 @@ public class DecisionEngine {
     }
 
     /** Standard amortized monthly payment. */
-    static BigDecimal estimateMonthlyPayment(BigDecimal principal, double apr, int termMonths) {
+    public static BigDecimal estimateMonthlyPayment(BigDecimal principal, double apr, int termMonths) {
         if (termMonths <= 0) {
             return BigDecimal.ZERO;
         }
